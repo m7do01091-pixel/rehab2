@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Rehab 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Cairo', sans-serif;
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+/* INTRO */
+#introScreen{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation: introFade 3s forwards;
+}
+@keyframes introFade{
+    0%{opacity:1}
+    80%{opacity:1}
+    100%{opacity:0;visibility:hidden}
+}
+.intro-text{
+    font-size:2em;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{opacity:.5}
+    to{opacity:1;text-shadow:0 0 20px pink;}
+}
+
+/* LOCK */
+.lock-screen{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+}
+.lock-box{
+    background:#222;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px pink;
+}
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+.keypad button{
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:pink;
+    cursor:pointer;
+}
+.password-dots span{
+    display:inline-block;
+    width:10px;
+    height:10px;
+    background:pink;
+    border-radius:50%;
+    margin:5px;
+}
+
+/* PAGE */
+.page{display:none;}
+.page.active{display:block;text-align:center;padding-top:50px;}
+
+#secretBtn{
+    position:fixed;
+    bottom:60px;
+    right:20px;
+    width:40px;
+    height:40px;
+    opacity:0;
+}
+
+h1{color:pink;}
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:pink;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="introScreen">
+<h1 class="intro-text">Rehab... our story begins 💖</h1>
+</div>
+
+<!-- LOCK -->
+<div id="lockPage" class="page active">
+<div class="lock-screen">
+<div class="lock-box">
+<h2>💖 ل Rehab بس 💖</h2>
+
+<p>مفيش دخول غير ليكي ❤️</p>
+
+<div id="dots" class="password-dots"></div>
+
+<div class="keypad">
+<button onclick="addNum(1)">1</button>
+<button onclick="addNum(2)">2</button>
+<button onclick="addNum(3)">3</button>
+<button onclick="addNum(4)">4</button>
+<button onclick="addNum(5)">5</button>
+<button onclick="addNum(6)">6</button>
+<button onclick="addNum(7)">7</button>
+<button onclick="addNum(8)">8</button>
+<button onclick="addNum(9)">9</button>
+<button onclick="clearPass()">⌫</button>
+<button onclick="addNum(0)">0</button>
+<button onclick="checkPassword()">✔</button>
+</div>
+
+<p id="error"></p>
+
+</div>
+</div>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+<h1>💖 بحبك يا Rehab 💖</h1>
+
+<p id="counter"></p>
+
+<button onclick="generateLove()">💌 رسالة حب</button>
+<p id="loveMsg"></p>
+
+<div id="secretBtn"></div>
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+
+/* PASSWORD */
+let pass="";
+const correct="1234";
+
+function updateDots(){
+    let dots="";
+    for(let i=0;i<pass.length;i++) dots+="<span></span>";
+    document.getElementById("dots").innerHTML=dots;
+}
+
+function addNum(n){ if(pass.length<6){ pass+=n; updateDots(); } }
+function clearPass(){ pass=pass.slice(0,-1); updateDots(); }
+
+function checkPassword(){
+    if(pass===correct){
+        document.getElementById("lockPage").classList.remove("active");
+        document.getElementById("page1").classList.add("active");
+        document.getElementById("music").play();
+    }else{
+        document.getElementById("error").innerText="غلط 😢";
+        pass="";
+        updateDots();
+    }
+}
+
+/* 3.5 YEARS COUNTER */
+const now = new Date();
+const startDate = new Date();
+startDate.setFullYear(now.getFullYear() - 3);
+startDate.setMonth(now.getMonth() - 6);
+
+function updateCounter(){
+    const diff = Date.now() - startDate.getTime();
+    const days = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("counter").innerText =
+    "بقالنا سوا " + days + " يوم ❤️";
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+/* AI LOVE */
+function generateLove(){
+    let arr=[
+        "بحبك اكتر من امبارح ❤️",
+        "انتي حياتي كلها 💖",
+        "مش متخيل حياتي من غيرك 🥺",
+        "ضحكتك بالدنيا ❤️",
+        "انتي احلي حاجة حصلتلي 💕"
+    ];
+    document.getElementById("loveMsg").innerText=
+    arr[Math.floor(Math.random()*arr.length)];
+}
+
+/* SECRET */
+document.getElementById("secretBtn").onclick=()=>{
+    alert("مفاجأة ❤️ بحبك يا Rehab اوي 🥺");
+}
+
+/* STARS */
+let c=document.createElement("canvas");
+document.body.appendChild(c);
+let ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+
+let stars=Array.from({length:100},()=>({
+x:Math.random()*c.width,
+y:Math.random()*c.height
+}));
+
+setInterval(()=>{
+ctx.clearRect(0,0,c.width,c.height);
+ctx.fillStyle="white";
+stars.forEach(s=>ctx.fillRect(s.x,s.y,2,2));
+},50);
+
+</script>
+
+</body>
+</html>
